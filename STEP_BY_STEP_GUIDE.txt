@@ -1,0 +1,81 @@
+Password Strength Classifier – Step‑by‑Step Guide (Updated)
+
+1) What is used (simple list)
+- Dataset: Kaggle Password Strength (or RockYou after ethical filtering)
+- Labels: weak / medium / strong
+- Python for coding
+- TensorFlow/Keras for LSTM, BiLSTM, CNN
+- Scikit‑learn for Random Forest / XGBoost baseline
+- NLTK for word similarity (dictionary check)
+- Streamlit for the UI
+
+2) How the data is prepared
+- Input CSV has: password, strength
+- We clean the dataset (handle commas in passwords)
+- Labels are normalized to 0/1/2 or weak/medium/strong
+- Split into train / validation / test sets
+
+3) Feature extraction (what the model sees)
+A) Character sequence
+- Password is converted into a sequence of characters
+- Sequences are padded to a fixed length
+
+B) Security features
+- Length of password
+- Count of uppercase / lowercase / digits / symbols
+- Repeated characters
+- Entropy (randomness)
+- Brute‑force bits (character set size)
+- Dictionary similarity (NLTK Jaro‑Winkler)
+- Leaked password check
+
+4) Deep Learning model (main model)
+- Embedding layer converts characters to vectors
+- LSTM / BiLSTM / CNN learns patterns in characters
+- Numeric security features are concatenated
+- Dense + Dropout layers improve generalization
+- Output: 3‑class Softmax (weak/medium/strong)
+
+5) Baseline model (comparison)
+- TF‑IDF character n‑grams + numeric features
+- Random Forest or XGBoost classifier
+- Used to compare with deep learning performance
+
+6) Training flow (step by step)
+1. Load dataset
+2. Split data (train/val/test)
+3. Convert passwords to sequences
+4. Compute numeric security features
+5. Train deep model (or baseline model)
+6. Evaluate with accuracy/precision/recall/F1
+7. Save model, tokenizer, and scaler
+
+7) Prediction flow (step by step)
+1. User enters password
+2. Features are extracted
+3. Model outputs probabilities
+4. Best class is selected
+5. If weak/medium → show suggestions
+6. If leaked/dictionary match → force weak (override rule)
+
+8) Suggestions logic (simple rules)
+- If too short → suggest longer length
+- If no uppercase/digit/symbol → suggest adding them
+- If dictionary/leaked → suggest unique password
+
+9) How to run (demo)
+Train deep model:
+python3 -m src.train_dl --data data/processed/password_strength_clean.csv --model bilstm
+
+Run UI:
+streamlit run app.py
+
+Predict in CLI:
+python3 -m src.predict --password "password" --model-type dl --suggest
+
+Optional one‑click:
+- Linux/Mac: ./run.sh
+- Windows: run_windows.bat
+
+10) Ethics note
+Leaked passwords must be used only for research and after ethical filtering.

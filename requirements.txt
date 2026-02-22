@@ -1,0 +1,10 @@
+numpy
+pandas
+scikit-learn
+tensorflow
+joblib
+streamlit
+nltk
+pillow
+# Optional (only if you want XGBoost baseline)
+# xgboost

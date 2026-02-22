@@ -1,0 +1,78 @@
+Password Strength Classifier – Simple Project Explanation (Updated)
+
+1) Project Goal
+Predict whether a password is Weak, Medium, or Strong using machine learning. The project combines:
+- Character-level modeling (learns patterns in password characters)
+- Security features (entropy, dictionary similarity, leaked‑password checks)
+
+2) Technologies Used (Simple List)
+- Python: Main programming language
+- TensorFlow / Keras: Deep learning (LSTM/BiLSTM/CNN)
+- Scikit-learn: Traditional ML (Random Forest / optional XGBoost)
+- NLTK: Word similarity (Jaro‑Winkler)
+- Streamlit: Web UI for demo
+- Pandas + NumPy: Data handling
+
+3) Dataset Used
+- Format: CSV file with columns: password, strength
+- Labels: weak, medium, strong (or 0/1/2)
+- Example dataset: Kaggle Password Strength, RockYou (ethically filtered)
+- In this project: cleaned dataset file in data/processed/password_strength_clean.csv
+
+4) Features (What the model learns from)
+A) Character-level sequence
+- Each password is treated as a sequence of characters
+- LSTM/BiLSTM/CNN learns patterns like repeated characters and common sequences
+
+B) Handcrafted security features
+- Length
+- Count of lowercase/uppercase/digits/symbols
+- Repeated characters
+- Entropy (randomness estimate)
+- Brute-force bits (character set size)
+- Dictionary similarity (NLTK Jaro‑Winkler)
+- Leaked check (if it exists in common leaked list)
+
+5) Deep Learning Model (LSTM / BiLSTM / CNN)
+- Input 1: character sequence (padded to fixed length)
+- Input 2: numeric security features
+- The two inputs are merged and passed through dense layers
+- Output: 3-class softmax (weak/medium/strong)
+
+6) Traditional ML Baseline
+- Uses TF-IDF character n-grams + numeric features
+- Trained with Random Forest (or XGBoost if installed)
+- Used for comparison with deep learning
+
+7) Training Steps (Simple)
+1. Load dataset
+2. Split into train/validation/test
+3. Convert passwords to sequences
+4. Compute security features
+5. Train model (DL or ML)
+6. Save model + tokenizer + scaler
+
+8) Prediction Flow
+1. User enters a password
+2. Features are extracted
+3. Model predicts probabilities
+4. Best class is shown in UI
+5. If weak/medium → show suggestions
+6. If leaked/dictionary match → force weak (override rule)
+
+9) Files to Mention in Presentation
+- src/train_dl.py: Train deep learning models
+- src/train_sklearn.py: Train Random Forest/XGBoost
+- src/features.py: Feature extraction + override
+- src/suggestions.py: Improvement tips
+- src/predict.py: Command-line prediction
+- app.py: Streamlit UI demo
+
+10) How to Run (Demo)
+- Train deep learning model:
+  python -m src.train_dl --data data/processed/password_strength_clean.csv --model bilstm
+- Start UI:
+  streamlit run app.py
+
+11) Ethics Note (Include in Slides)
+This project is for security research/education. Leaked passwords should be used only after ethical filtering and with permission.

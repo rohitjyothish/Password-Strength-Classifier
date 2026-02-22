@@ -1,0 +1,9 @@
+{
+  "labels": [
+    "weak",
+    "medium",
+    "strong"
+  ],
+  "max_len": 32,
+  "model": "bilstm"
+}
